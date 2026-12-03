@@ -1251,6 +1251,60 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &792281618
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792281620}
+  - component: {fileID: 792281619}
+  m_Layer: 0
+  m_Name: Hierba
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &792281619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792281618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1dd82454a9bda242ae1a89f85f5b2cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  suelo: {fileID: 1438487427}
+  cantidad: 30000
+  inclinacionMaxima: 0.6
+  alturaMin: 2
+  alturaMax: 5
+  anchura: 0.5
+  hojasPorMata: 3
+  caida: 0.35
+  material: {fileID: 2100000, guid: 8330d46e390644e4680d5775db729fa6, type: 2}
+  proyectarSombras: 0
+--- !u!4 &792281620
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792281618}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1660,7 +1714,6 @@ MonoBehaviour:
   speedIncreasePerCrumb: 0.5
   maxSpeed: 15
   currentSpeed: 0
-  jumpForce: 6
   mouseSensitivity: 0.15
   cameraDistance: 5
   cameraHeight: 1.5
@@ -2312,3 +2365,4 @@ SceneRoots:
   - {fileID: 7668643135680959106}
   - {fileID: 560185118}
   - {fileID: 1023019045}
+  - {fileID: 792281620}
