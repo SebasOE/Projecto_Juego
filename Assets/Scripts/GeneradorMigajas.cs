@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class GeneradorMigajas : MonoBehaviour
@@ -6,8 +5,9 @@ public class GeneradorMigajas : MonoBehaviour
     [Header("Configuración")]
     public GameObject prefabMigaja;
     public Collider zonaSpawn;
-    public int cantidadMigajas = 100;
-    public float alturaMigaja = 0.16f;
+    public int cantidadMigajas = 300;
+    public float alturaMigaja = 0.55f;
+    public float tamañoMigaja = 1.5f;
 
     void Start()
     {
@@ -41,7 +41,9 @@ public class GeneradorMigajas : MonoBehaviour
             {
                 Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
 
-                Instantiate(prefabMigaja, posicion, Quaternion.identity);
+                GameObject migaja = Instantiate(prefabMigaja, posicion, Quaternion.identity);
+
+                migaja.transform.localScale *= tamañoMigaja;
 
                 generadas++;
             }
