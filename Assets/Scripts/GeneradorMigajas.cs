@@ -6,7 +6,8 @@ public class GeneradorMigajas : MonoBehaviour
     [Header("Configuración")]
     public GameObject prefabMigaja;
     public Collider zonaSpawn;
-    public int cantidadMigajas = 100;
+
+    public int cantidadMigajas = 1000;
     public float alturaMigaja = 0.16f;
 
     void Start()
@@ -26,27 +27,40 @@ public class GeneradorMigajas : MonoBehaviour
 
         int generadas = 0;
         int intentos = 0;
+        int maxIntentos = cantidadMigajas * 30;
 
-        while (generadas < cantidadMigajas && intentos < cantidadMigajas * 10)
+        while (generadas < cantidadMigajas &&
+               intentos < maxIntentos)
         {
             intentos++;
 
             float x = Random.Range(limites.min.x, limites.max.x);
             float z = Random.Range(limites.min.z, limites.max.z);
 
-            Vector3 origen = new Vector3(x, limites.max.y + 50f, z);
+            Vector3 origen = new Vector3(
+                x,
+                limites.max.y + 50f,
+                z
+            );
+
             Ray rayo = new Ray(origen, Vector3.down);
 
             if (zonaSpawn.Raycast(rayo, out RaycastHit impacto, 1000f))
             {
-                Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
+                Vector3 posicion = impacto.point +
+                                   Vector3.up * alturaMigaja;
 
-                Instantiate(prefabMigaja, posicion, Quaternion.identity);
+                Instantiate(
+                    prefabMigaja,
+                    posicion,
+                    Quaternion.identity
+                );
 
                 generadas++;
             }
         }
 
-        Debug.Log("Migajas generadas: " + generadas);
+        Debug.Log("Migajas generadas: " + generadas +
+                  " de " + cantidadMigajas);
     }
 }
