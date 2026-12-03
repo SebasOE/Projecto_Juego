@@ -71,14 +71,11 @@ public class ShopUI : MonoBehaviour
 
         ActualizarTextos();
 
-        Debug.Log("Migajas vendidas. Ganaste " + ganancias + " monedas.");
+        Debug.Log("Has vendido las migajas. Has ganado " + ganancias + " monedas.");
     }
 
     public void AbrirTienda()
     {
-        if (tiendaAbierta)
-            return;
-
         tiendaAbierta = true;
 
         if (panelTienda != null)
@@ -92,9 +89,6 @@ public class ShopUI : MonoBehaviour
 
     public void CerrarTienda()
     {
-        if (!tiendaAbierta)
-            return;
-
         tiendaAbierta = false;
 
         if (panelTienda != null)
@@ -106,8 +100,7 @@ public class ShopUI : MonoBehaviour
 
     public void ComprarCaminar()
     {
-        if (!tiendaAbierta)
-            return;
+        if (!tiendaAbierta) return;
 
         if (dinero < precioCaminar)
         {
@@ -118,8 +111,7 @@ public class ShopUI : MonoBehaviour
         if (jugador == null)
             jugador = FindFirstObjectByType<PlayerMovement>();
 
-        if (jugador == null)
-            return;
+        if (jugador == null) return;
 
         dinero -= precioCaminar;
         jugador.currentSpeed *= 1.011f;
@@ -132,8 +124,7 @@ public class ShopUI : MonoBehaviour
 
     public void ComprarAlmacenamiento()
     {
-        if (!tiendaAbierta)
-            return;
+        if (!tiendaAbierta) return;
 
         if (dinero < precioAlmacenamiento)
         {
@@ -147,10 +138,10 @@ public class ShopUI : MonoBehaviour
 
         ActualizarTextos();
 
-        Debug.Log("¡Almacenamiento mejorado! Nueva capacidad: " + capacidadMaxima);
+        Debug.Log("¡Almacenamiento mejorado!");
     }
 
-    private void ActualizarTextos()
+    void ActualizarTextos()
     {
         if (textoMigajas != null)
             textoMigajas.text = "Migajas: " + migajas + " / " + capacidadMaxima;
@@ -159,11 +150,9 @@ public class ShopUI : MonoBehaviour
             textoDinero.text = "Dinero: " + dinero.ToString("F0");
 
         if (textoPrecioCaminar != null)
-            textoPrecioCaminar.text =
-                "Mejorar caminar: " + precioCaminar + " monedas";
+            textoPrecioCaminar.text = "Mejorar caminar: " + precioCaminar + " monedas";
 
         if (textoPrecioAlmacenamiento != null)
-            textoPrecioAlmacenamiento.text =
-                "Mejorar almacenamiento: " + precioAlmacenamiento + " monedas";
+            textoPrecioAlmacenamiento.text = "Mejorar almacenamiento: " + precioAlmacenamiento + " monedas";
     }
 }
