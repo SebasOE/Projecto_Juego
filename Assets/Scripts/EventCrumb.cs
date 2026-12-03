@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class EventCrumb : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class EventCrumb : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (EsHormiga(other))
         {
             hormigaCerca = true;
         }
@@ -15,30 +16,37 @@ public class EventCrumb : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (EsHormiga(other))
         {
             hormigaCerca = false;
         }
     }
 
+    private bool EsHormiga(Collider other)
+    {
+        return other.CompareTag("Player") ||
+               other.transform.root.CompareTag("Player");
+    }
+
     private void Update()
     {
-        if (hormigaCerca && Input.GetKeyDown(KeyCode.E))
+        if (hormigaCerca &&
+            Keyboard.current != null &&
+            Keyboard.current.eKey.wasPressedThisFrame)
         {
-            Debug.Log("¡Has recogido una migaja!");
+            ShopUI tienda = FindFirstObjectByType<ShopUI>();
 
-            // Buscar al jugador
-            PlayerMovement player =
-                FindFirstObjectByType<PlayerMovement>();
-
-            // Aumentar la velocidad del jugador
-            if (player != null)
+            if (tienda == null)
             {
-                player.IncreaseSpeed();
+                Debug.LogError("No se encuentra ShopUI.");
+                return;
             }
 
-            // Destruir la migaja recogida
-            Destroy(gameObject);
+            if (tienda.AgregarMigaja())
+            {
+                Debug.Log("¡Migaja recogida!");
+                Destroy(gameObject);
+            }
         }
     }
 
@@ -47,12 +55,7 @@ public class EventCrumb : MonoBehaviour
         if (hormigaCerca)
         {
             GUI.Label(
-                new Rect(
-                    Screen.width / 2 - 70,
-                    Screen.height - 100,
-                    200,
-                    30
-                ),
+                new Rect(Screen.width / 2 - 100, Screen.height - 100, 250, 30),
                 "E para recoger"
             );
         }

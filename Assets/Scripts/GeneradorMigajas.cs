@@ -1,0 +1,52 @@
+
+using UnityEngine;
+
+public class GeneradorMigajas : MonoBehaviour
+{
+    [Header("Configuración")]
+    public GameObject prefabMigaja;
+    public Collider zonaSpawn;
+    public int cantidadMigajas = 100;
+    public float alturaMigaja = 0.16f;
+
+    void Start()
+    {
+        GenerarMigajas();
+    }
+
+    void GenerarMigajas()
+    {
+        if (prefabMigaja == null || zonaSpawn == null)
+        {
+            Debug.LogError("Falta asignar el prefab o la zona de aparición.");
+            return;
+        }
+
+        Bounds limites = zonaSpawn.bounds;
+
+        int generadas = 0;
+        int intentos = 0;
+
+        while (generadas < cantidadMigajas && intentos < cantidadMigajas * 10)
+        {
+            intentos++;
+
+            float x = Random.Range(limites.min.x, limites.max.x);
+            float z = Random.Range(limites.min.z, limites.max.z);
+
+            Vector3 origen = new Vector3(x, limites.max.y + 50f, z);
+            Ray rayo = new Ray(origen, Vector3.down);
+
+            if (zonaSpawn.Raycast(rayo, out RaycastHit impacto, 1000f))
+            {
+                Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
+
+                Instantiate(prefabMigaja, posicion, Quaternion.identity);
+
+                generadas++;
+            }
+        }
+
+        Debug.Log("Migajas generadas: " + generadas);
+    }
+}
