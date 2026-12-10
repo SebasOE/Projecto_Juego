@@ -1,17 +1,11 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 
 public class DepositZone : MonoBehaviour
 {
-    private HashSet<Collider> collidersHormiga =
-        new HashSet<Collider>();
-
+    private bool hormigaCerca = false;
     private ShopUI tienda;
-
-    private bool hormigaCerca =>
-        collidersHormiga.Count > 0;
 
     void Start()
     {
@@ -27,21 +21,17 @@ public class DepositZone : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (EsHormiga(other))
-        {
-            collidersHormiga.Add(other);
-        }
+            hormigaCerca = true;
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (EsHormiga(other))
         {
-            collidersHormiga.Remove(other);
+            hormigaCerca = false;
 
-            if (!hormigaCerca && tienda != null)
-            {
+            if (tienda != null)
                 tienda.CerrarTienda();
-            }
         }
     }
 
@@ -63,19 +53,29 @@ public class DepositZone : MonoBehaviour
         }
     }
 
-    private void OnGUI()
+  
+void OnGUI()
+{
+    if (hormigaCerca)
     {
-        if (hormigaCerca)
-        {
-            GUI.Label(
-                new Rect(
-                    Screen.width / 2 - 130,
-                    Screen.height - 130,
-                    350,
-                    30
-                ),
-                "E - Depositar migajas y abrir tienda"
-            );
-        }
+        GUIStyle estilo = new GUIStyle();
+
+        estilo.fontSize = 28;
+        estilo.fontStyle = FontStyle.Bold;
+        estilo.normal.textColor = Color.white;
+        estilo.alignment = TextAnchor.MiddleCenter;
+
+        GUI.Label(
+            new Rect(
+                Screen.width / 2 - 250,
+                Screen.height - 140,
+                500,
+                60
+            ),
+            "E - DEPOSITAR MIGAJAS Y ABRIR TIENDA",
+            estilo
+        );
     }
+}
+
 }
