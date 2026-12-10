@@ -72,26 +72,34 @@ public class EventCrumb : MonoBehaviour
     }
 
     private void OnGUI()
+{
+    if (jugador == null)
+        return;
+
+    float distancia = Vector3.Distance(
+        jugador.transform.position,
+        transform.position
+    );
+
+    if (distancia <= distanciaRecogida)
     {
-        if (jugador == null)
-            return;
+        GUIStyle estilo = new GUIStyle();
 
-        float distancia = Vector3.Distance(
-            jugador.transform.position,
-            transform.position
+        estilo.fontSize = 28;
+        estilo.fontStyle = FontStyle.Bold;
+        estilo.normal.textColor = Color.white;
+        estilo.alignment = TextAnchor.MiddleCenter;
+
+        GUI.Label(
+            new Rect(
+                Screen.width / 2 - 150,
+                Screen.height - 120,
+                300,
+                50
+            ),
+            "E PARA RECOGER",
+            estilo
         );
-
-        if (distancia <= distanciaRecogida)
-        {
-            GUI.Label(
-                new Rect(
-                    Screen.width / 2 - 70,
-                    Screen.height - 100,
-                    200,
-                    30
-                ),
-                "E para recoger"
-            );
-        }
     }
+}
 }

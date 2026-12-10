@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,25 +19,27 @@ public class PlayerMovement : MonoBehaviour
     public float minCameraAngle = -20f;
     public float maxCameraAngle = 60f;
     public float rotationSpeed = 10f;
-    public float anguloParaGirar = 60f;
 
     [Header("Animacion")]
     public Animator animadorHormiga;
 
     private Rigidbody rb;
     private Camera playerCamera;
+    private ShopUI shopUI;
 
     private Vector2 movementInput;
 
     private float cameraYaw;
     private float cameraPitch = 15f;
 
-    private bool girando = false;
+    private bool rotateWithCamera = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         playerCamera = Camera.main;
+
+        shopUI = FindFirstObjectByType<ShopUI>();
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -55,17 +58,38 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        // ESC para liberar el ratón
+        // SI LA TIENDA ESTA ABIERTA, NO CONTROLAR AL JUGADOR
+        if (shopUI != null && shopUI.TiendaAbierta)
+        {
+            movementInput = Vector2.zero;
+
+            if (animadorHormiga != null)
+                animadorHormiga.SetBool("Walking", false);
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            return;
+        }
+
+        // ACTIVAR Y DESACTIVAR SEGUIMIENTO DE CAMARA
+        if (Keyboard.current.leftCtrlKey.wasPressedThisFrame ||
+            Keyboard.current.rightCtrlKey.wasPressedThisFrame)
+        {
+            rotateWithCamera = !rotateWithCamera;
+        }
+
+        // ESC PARA LIBERAR RATON
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        // Clic para recuperar el ratón
+        // CLIC PARA RECUPERAR RATON SOLO SI NO HAY TIENDA ABIERTA
         if (Mouse.current != null &&
-        Mouse.current.leftButton.wasPressedThisFrame &&
-        Cursor.lockState != CursorLockMode.Locked)
+            Mouse.current.leftButton.wasPressedThisFrame &&
+            Cursor.lockState != CursorLockMode.Locked)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -73,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
 
         // ROTACION DE CAMARA
         if (Cursor.lockState == CursorLockMode.Locked &&
-        Mouse.current != null)
+            Mouse.current != null)
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
@@ -81,9 +105,9 @@ public class PlayerMovement : MonoBehaviour
             cameraPitch -= mouseDelta.y * mouseSensitivity;
 
             cameraPitch = Mathf.Clamp(
-            cameraPitch,
-            minCameraAngle,
-            maxCameraAngle
+                cameraPitch,
+                minCameraAngle,
+                maxCameraAngle
             );
         }
 
@@ -91,56 +115,54 @@ public class PlayerMovement : MonoBehaviour
         movementInput = Vector2.zero;
 
         if (Keyboard.current.wKey.isPressed ||
-        Keyboard.current.upArrowKey.isPressed)
+            Keyboard.current.upArrowKey.isPressed)
             movementInput.y += 1;
 
         if (Keyboard.current.sKey.isPressed ||
-        Keyboard.current.downArrowKey.isPressed)
+            Keyboard.current.downArrowKey.isPressed)
             movementInput.y -= 1;
 
         if (Keyboard.current.aKey.isPressed ||
-        Keyboard.current.leftArrowKey.isPressed)
+            Keyboard.current.leftArrowKey.isPressed)
             movementInput.x -= 1;
 
         if (Keyboard.current.dKey.isPressed ||
-        Keyboard.current.rightArrowKey.isPressed)
+            Keyboard.current.rightArrowKey.isPressed)
             movementInput.x += 1;
 
         movementInput = Vector2.ClampMagnitude(
-        movementInput,
-        1f
+            movementInput,
+            1f
         );
 
         // ANIMACION
         if (animadorHormiga != null)
         {
-            bool seMueve = movementInput.sqrMagnitude > 0.01f || girando;
+            bool seMueve = movementInput.sqrMagnitude > 0.01f;
             animadorHormiga.SetBool("Walking", seMueve);
         }
     }
 
     void FixedUpdate()
     {
-        // Direccion segun la camara
         Quaternion cameraRotation =
-        Quaternion.Euler(0f, cameraYaw, 0f);
+            Quaternion.Euler(0f, cameraYaw, 0f);
 
         Vector3 forward =
-        cameraRotation * Vector3.forward;
+            cameraRotation * Vector3.forward;
 
         Vector3 right =
-        cameraRotation * Vector3.right;
+            cameraRotation * Vector3.right;
 
         Vector3 direction =
-        forward * movementInput.y +
-        right * movementInput.x;
+            forward * movementInput.y +
+            right * movementInput.x;
 
-        // VELOCIDAD
         float movementSpeed = currentSpeed;
 
         if (Keyboard.current != null &&
-        (Keyboard.current.leftShiftKey.isPressed ||
-        Keyboard.current.rightShiftKey.isPressed))
+            (Keyboard.current.leftShiftKey.isPressed ||
+             Keyboard.current.rightShiftKey.isPressed))
         {
             movementSpeed = currentSpeed * (runSpeed / walkSpeed);
         }
@@ -148,53 +170,24 @@ public class PlayerMovement : MonoBehaviour
         Vector3 velocity = direction * movementSpeed;
 
         rb.linearVelocity = new Vector3(
-        velocity.x,
-        rb.linearVelocity.y,
-        velocity.z
+            velocity.x,
+            rb.linearVelocity.y,
+            velocity.z
         );
 
-        // GIRAR HACIA DONDE CAMINA
-        if (direction.sqrMagnitude > 0.01f)
+        // ROTACION DEL JUGADOR
+        if (rotateWithCamera)
         {
-            girando = false;
-
             Quaternion targetRotation =
-            Quaternion.LookRotation(direction);
-
-            rb.MoveRotation(
-            Quaternion.Slerp(
-            rb.rotation,
-            targetRotation,
-            rotationSpeed * Time.fixedDeltaTime
-            )
-            );
-        }
-        // SI ESTA QUIETA Y LA CAMARA SE GIRA MUCHO, LA HORMIGA TAMBIEN GIRA
-        else
-        {
-            float diferencia = Mathf.DeltaAngle(
-            rb.rotation.eulerAngles.y,
-            cameraYaw
-            );
-
-            if (Mathf.Abs(diferencia) > anguloParaGirar)
-                girando = true;
-            else if (Mathf.Abs(diferencia) < 2f)
-                girando = false;
-
-            if (girando)
-            {
-                Quaternion targetRotation =
                 Quaternion.Euler(0f, cameraYaw, 0f);
 
-                rb.MoveRotation(
+            rb.MoveRotation(
                 Quaternion.Slerp(
-                rb.rotation,
-                targetRotation,
-                rotationSpeed * Time.fixedDeltaTime
+                    rb.rotation,
+                    targetRotation,
+                    rotationSpeed * Time.fixedDeltaTime
                 )
-                );
-            }
+            );
         }
     }
 
@@ -204,22 +197,22 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         Vector3 target =
-        transform.position +
-        Vector3.up * cameraHeight;
+            transform.position +
+            Vector3.up * cameraHeight;
 
         Quaternion rotation =
-        Quaternion.Euler(
-        cameraPitch,
-        cameraYaw,
-        0f
-        );
+            Quaternion.Euler(
+                cameraPitch,
+                cameraYaw,
+                0f
+            );
 
         Vector3 offset =
-        rotation * new Vector3(
-        0f,
-        0f,
-        -cameraDistance
-        );
+            rotation * new Vector3(
+                0f,
+                0f,
+                -cameraDistance
+            );
 
         playerCamera.transform.position = target + offset;
 
@@ -232,8 +225,8 @@ public class PlayerMovement : MonoBehaviour
         currentSpeed += speedIncreasePerCrumb;
 
         currentSpeed = Mathf.Min(
-        currentSpeed,
-        maxSpeed
+            currentSpeed,
+            maxSpeed
         );
 
         Debug.Log("Velocidad actual: " + currentSpeed);
