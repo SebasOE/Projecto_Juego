@@ -4,62 +4,92 @@ using UnityEngine.InputSystem;
 
 public class EventCrumb : MonoBehaviour
 {
-    private bool hormigaCerca = false;
+    [Header("Distancia de recogida")]
+    public float distanciaRecogida = 5f;
+
     private ShopUI tienda;
+    private static int ultimoFrameRecogida = -1;
+
+    private static PlayerMovement jugador;
 
     void Start()
     {
         tienda = FindFirstObjectByType<ShopUI>();
-    }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player") ||
-            other.transform.root.CompareTag("Player"))
-        {
-            hormigaCerca = true;
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player") ||
-            other.transform.root.CompareTag("Player"))
-        {
-            hormigaCerca = false;
-        }
+        if (jugador == null)
+            jugador = FindFirstObjectByType<PlayerMovement>();
     }
 
     void Update()
     {
-        if (!hormigaCerca || Keyboard.current == null)
+        if (jugador == null)
+        {
+            jugador = FindFirstObjectByType<PlayerMovement>();
+            return;
+        }
+
+        if (Keyboard.current == null)
             return;
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
-            if (tienda == null)
-                tienda = FindFirstObjectByType<ShopUI>();
+            if (ultimoFrameRecogida == Time.frameCount)
+                return;
 
-            if (tienda != null)
+            // Comprobar la distancia real
+            float distancia = Vector3.Distance(
+                jugador.transform.position,
+                transform.position
+            );
+
+            if (distancia <= distanciaRecogida)
             {
-                bool recogida = tienda.AgregarMigaja();
-
-                if (recogida)
-                {
-                    Debug.Log("¡Migaja recogida!");
-                    Destroy(gameObject);
-                }
+                ultimoFrameRecogida = Time.frameCount;
+                Recoger();
             }
+        }
+    }
+
+    void Recoger()
+    {
+        if (tienda == null)
+            tienda = FindFirstObjectByType<ShopUI>();
+
+        if (tienda == null)
+            return;
+
+        bool recogida = tienda.AgregarMigaja();
+
+        if (recogida)
+        {
+            Debug.Log("¡Migaja recogida!");
+            Destroy(gameObject);
+        }
+        else
+        {
+            Debug.Log("¡Almacenamiento lleno!");
         }
     }
 
     private void OnGUI()
     {
-        if (hormigaCerca)
+        if (jugador == null)
+            return;
+
+        float distancia = Vector3.Distance(
+            jugador.transform.position,
+            transform.position
+        );
+
+        if (distancia <= distanciaRecogida)
         {
             GUI.Label(
-                new Rect(Screen.width / 2 - 70,
-                Screen.height - 100, 200, 30),
+                new Rect(
+                    Screen.width / 2 - 70,
+                    Screen.height - 100,
+                    200,
+                    30
+                ),
                 "E para recoger"
             );
         }
