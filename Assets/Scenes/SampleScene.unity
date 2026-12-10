@@ -618,6 +618,60 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!1 &381647372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 381647374}
+  - component: {fileID: 381647373}
+  m_Layer: 0
+  m_Name: Hierba
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &381647373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381647372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1dd82454a9bda242ae1a89f85f5b2cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  suelo: {fileID: 1438487427}
+  cantidad: 30000
+  inclinacionMaxima: 0.6
+  alturaMin: 2
+  alturaMax: 5
+  anchura: 0.5
+  hojasPorMata: 3
+  caida: 0.35
+  material: {fileID: 2100000, guid: 8330d46e390644e4680d5775db729fa6, type: 2}
+  proyectarSombras: 0
+--- !u!4 &381647374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381647372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2286,15 +2340,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7098434742554855054, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7098434742554855054, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7098434742554855054, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: -6672781112827307150, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_Enabled
@@ -2338,7 +2392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7440029920047593317, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7440029920047593317, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalRotation.y
@@ -2346,7 +2400,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7440029920047593317, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7440029920047593317, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3600,3 +3654,4 @@ SceneRoots:
   - {fileID: 560185118}
   - {fileID: 1023019045}
   - {fileID: 819882803}
+  - {fileID: 381647374}
