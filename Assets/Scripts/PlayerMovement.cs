@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Collider))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Velocidad")]
@@ -11,6 +12,11 @@ public class PlayerMovement : MonoBehaviour
     public float speedIncreasePerCrumb = 0.5f;
     public float maxSpeed = 15f;
     public float currentSpeed;
+
+    [Header("Movimiento en el aire")]
+    public float airAcceleration = 12f;
+    public float airDeceleration = 2f;
+    public LayerMask groundMask = ~0;
 
     [Header("Camara")]
     public float mouseSensitivity = 0.15f;
@@ -24,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     public Animator animadorHormiga;
 
     private Rigidbody rb;
+    private Collider playerCollider;
     private Camera playerCamera;
     private ShopUI shopUI;
 
@@ -37,12 +44,14 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        playerCollider = GetComponent<Collider>();
         playerCamera = Camera.main;
 
         shopUI = FindFirstObjectByType<ShopUI>();
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         currentSpeed = walkSpeed;
 
@@ -95,7 +104,6 @@ public class PlayerMovement : MonoBehaviour
             Cursor.visible = false;
         }
 
-        // ROTACION DE CAMARA
         if (Cursor.lockState == CursorLockMode.Locked &&
             Mouse.current != null)
         {
@@ -111,7 +119,6 @@ public class PlayerMovement : MonoBehaviour
             );
         }
 
-        // MOVIMIENTO WASD
         movementInput = Vector2.zero;
 
         if (Keyboard.current.wKey.isPressed ||
@@ -135,7 +142,6 @@ public class PlayerMovement : MonoBehaviour
             1f
         );
 
-        // ANIMACION
         if (animadorHormiga != null)
         {
             bool seMueve = movementInput.sqrMagnitude > 0.01f;
@@ -191,6 +197,26 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    void ComprobarSuelo()
+    {
+        Bounds bounds = playerCollider.bounds;
+
+        Vector3 origen = bounds.center +
+            Vector3.up * (bounds.extents.y + 0.05f);
+
+        float distancia = bounds.extents.y * 2f + 0.2f;
+
+        int mascara = groundMask.value & ~(1 << gameObject.layer);
+
+        grounded = Physics.Raycast(
+            origen,
+            Vector3.down,
+            distancia,
+            mascara,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+
     void LateUpdate()
     {
         if (playerCamera == null)
@@ -215,14 +241,13 @@ public class PlayerMovement : MonoBehaviour
             );
 
         playerCamera.transform.position = target + offset;
-
         playerCamera.transform.LookAt(target);
     }
 
-    // MEJORA DE VELOCIDAD
     public void IncreaseSpeed()
     {
         currentSpeed += speedIncreasePerCrumb;
+        currentSpeed = Mathf.Min(currentSpeed, maxSpeed);
 
         currentSpeed = Mathf.Min(
             currentSpeed,

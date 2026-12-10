@@ -1,19 +1,14 @@
 
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class AntHealth : MonoBehaviour
 {
     [Header("Vida")]
     public int vidaMaxima = 100;
     public int vidaActual = 100;
 
-    [Header("Caidas")]
-    public float alturaCaidaMortal = 8f;
-
-    private float alturaInicialCaida;
-    private bool cayendo = false;
     private bool muerta = false;
-
     private Rigidbody rb;
 
     void Start()
@@ -22,37 +17,13 @@ public class AntHealth : MonoBehaviour
         vidaActual = vidaMaxima;
     }
 
-    void Update()
+    void OnTriggerEnter(Collider other)
     {
-        if (muerta || rb == null)
+        if (muerta)
             return;
 
-        if (rb.linearVelocity.y < -0.5f && !cayendo)
-        {
-            alturaInicialCaida = transform.position.y;
-            cayendo = true;
-        }
-
-        if (cayendo && rb.linearVelocity.y >= 0f)
-        {
-            // Evita comprobar la caída mientras sigue en el aire.
-        }
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        if (muerta || !cayendo)
-            return;
-
-        float distanciaCaida =
-            alturaInicialCaida - transform.position.y;
-
-        if (distanciaCaida >= alturaCaidaMortal)
-        {
+        if (other.CompareTag("DeathZone"))
             Morir();
-        }
-
-        cayendo = false;
     }
 
     public void RecibirDanio(int cantidad)
@@ -68,11 +39,13 @@ public class AntHealth : MonoBehaviour
 
     void Morir()
     {
+        if (muerta)
+            return;
+
         muerta = true;
 
         Debug.Log("¡La hormiga ha muerto!");
 
-        // Desactivar el movimiento
         PlayerMovement movimiento =
             GetComponent<PlayerMovement>();
 
@@ -82,3 +55,4 @@ public class AntHealth : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
     }
 }
+   
