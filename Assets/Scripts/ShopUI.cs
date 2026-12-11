@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -185,25 +184,25 @@ public class ShopUI : MonoBehaviour
         if (textoMigajas != null)
         {
             textoMigajas.text =
-                "Migajas: " + migajas + " / " + capacidadMaxima;
+                migajas + " / " + capacidadMaxima;
         }
 
         if (textoDinero != null)
         {
             textoDinero.text =
-                "Dinero: " + dinero.ToString("F0");
+                dinero.ToString("F0");
         }
 
         if (textoPrecioCaminar != null)
         {
             textoPrecioCaminar.text =
-                "Mejorar caminar: " + precioCaminar + " monedas";
+                precioCaminar.ToString();
         }
 
         if (textoPrecioAlmacenamiento != null)
         {
             textoPrecioAlmacenamiento.text =
-                "Mejorar almacenamiento: " + precioAlmacenamiento + " monedas";
+                precioAlmacenamiento.ToString();
         }
     }
 }

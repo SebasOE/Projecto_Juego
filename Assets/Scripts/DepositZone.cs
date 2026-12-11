@@ -47,7 +47,6 @@ public class DepositZone : MonoBehaviour
 
             if (tienda != null)
             {
-                tienda.DepositarMigajas();
                 tienda.AbrirTienda();
             }
         }
@@ -72,7 +71,7 @@ void OnGUI()
                 500,
                 60
             ),
-            "E - DEPOSITAR MIGAJAS Y ABRIR TIENDA",
+            "E - ABRIR TIENDA",
             estilo
         );
     }
