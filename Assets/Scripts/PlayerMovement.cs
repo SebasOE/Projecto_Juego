@@ -40,6 +40,7 @@ public class PlayerMovement : MonoBehaviour
     private float cameraPitch = 15f;
 
     private bool rotateWithCamera = false;
+    private bool grounded = false;
 
     void Start()
     {
