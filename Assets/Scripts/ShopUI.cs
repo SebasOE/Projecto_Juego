@@ -11,26 +11,40 @@ public class ShopUI : MonoBehaviour
     public TMP_Text textoDinero;
     public TMP_Text textoPrecioCaminar;
     public TMP_Text textoPrecioAlmacenamiento;
+    public TMP_Text textoPrecioMigasSabrosas;
+    public TMP_Text textoPrecioRegateo;
 
     [Header("Mochila")]
     public int migajas = 0;
     public int capacidadMaxima = 20;
 
     [Header("Dinero")]
-    public float dinero = 20f;
+    public float dinero = 0f;
     public float valorMigaja = 1f;
 
     public int migajasTotales = 0;
     public float dineroTotal = 0f;
 
     [Header("Mejora caminar")]
-    public int precioCaminar = 100;
-    public int aumentoPrecioCaminar = 50;
+    public int precioCaminar = 30;
+    public int aumentoPrecioCaminar = 20;
 
     [Header("Mejora almacenamiento")]
-    public int precioAlmacenamiento = 20;
-    public int aumentoPrecioAlmacenamiento = 20;
+    public int precioAlmacenamiento = 25;
+    public int aumentoPrecioAlmacenamiento = 15;
     public int aumentoCapacidad = 5;
+
+    [Header("Mejora migas sabrosas")]
+    public int precioMigasSabrosas = 50;
+    public int aumentoPrecioMigasSabrosas = 35;
+    public float aumentoValorMigaja = 1f;
+
+    [Header("Mejora regateo")]
+    public int precioRegateo = 60;
+    public int aumentoPrecioRegateo = 40;
+    public int nivelRegateo = 0;
+    public int nivelMaximoRegateo = 3;
+    public float descuentoPorNivel = 0.1f;
 
     private PlayerMovement jugador;
     private bool tiendaAbierta = false;
@@ -128,12 +142,19 @@ public class ShopUI : MonoBehaviour
         Debug.Log("Tienda cerrada.");
     }
 
+    public int PrecioConDescuento(int precio)
+    {
+        return Mathf.RoundToInt(precio * (1f - descuentoPorNivel * nivelRegateo));
+    }
+
     // COMPRAR CAMINAR
     public void ComprarCaminar()
     {
         if (!tiendaAbierta) return;
 
-        if (dinero < precioCaminar)
+        int precio = PrecioConDescuento(precioCaminar);
+
+        if (dinero < precio)
         {
             Debug.Log("No tienes suficiente dinero.");
             return;
@@ -148,7 +169,7 @@ public class ShopUI : MonoBehaviour
             return;
         }
 
-        dinero -= precioCaminar;
+        dinero -= precio;
 
         jugador.currentSpeed *= 1.011f;
 
@@ -164,13 +185,15 @@ public class ShopUI : MonoBehaviour
     {
         if (!tiendaAbierta) return;
 
-        if (dinero < precioAlmacenamiento)
+        int precio = PrecioConDescuento(precioAlmacenamiento);
+
+        if (dinero < precio)
         {
             Debug.Log("No tienes suficiente dinero.");
             return;
         }
 
-        dinero -= precioAlmacenamiento;
+        dinero -= precio;
 
         capacidadMaxima += aumentoCapacidad;
 
@@ -183,31 +206,87 @@ public class ShopUI : MonoBehaviour
         Debug.Log("Nueva capacidad: " + capacidadMaxima);
     }
 
+    public void ComprarMigasSabrosas()
+    {
+        if (!tiendaAbierta) return;
+
+        int precio = PrecioConDescuento(precioMigasSabrosas);
+
+        if (dinero < precio)
+        {
+            Debug.Log("No tienes suficiente dinero.");
+            return;
+        }
+
+        dinero -= precio;
+
+        valorMigaja += aumentoValorMigaja;
+
+        precioMigasSabrosas += aumentoPrecioMigasSabrosas;
+
+        ActualizarTextos();
+    }
+
+    public void ComprarRegateo()
+    {
+        if (!tiendaAbierta) return;
+
+        if (nivelRegateo >= nivelMaximoRegateo) return;
+
+        if (dinero < precioRegateo)
+        {
+            Debug.Log("No tienes suficiente dinero.");
+            return;
+        }
+
+        dinero -= precioRegateo;
+
+        nivelRegateo++;
+
+        precioRegateo += aumentoPrecioRegateo;
+
+        ActualizarTextos();
+    }
+
     // ACTUALIZAR TEXTOS
     void ActualizarTextos()
     {
         if (textoMigajas != null)
         {
             textoMigajas.text =
-                migajas + " / " + capacidadMaxima;
+            migajas + " / " + capacidadMaxima;
         }
 
         if (textoDinero != null)
         {
             textoDinero.text =
-                dinero.ToString("F0");
+            dinero.ToString("F0");
         }
 
         if (textoPrecioCaminar != null)
         {
             textoPrecioCaminar.text =
-                precioCaminar.ToString();
+            PrecioConDescuento(precioCaminar).ToString();
         }
 
         if (textoPrecioAlmacenamiento != null)
         {
             textoPrecioAlmacenamiento.text =
-                precioAlmacenamiento.ToString();
+            PrecioConDescuento(precioAlmacenamiento).ToString();
+        }
+
+        if (textoPrecioMigasSabrosas != null)
+        {
+            textoPrecioMigasSabrosas.text =
+            PrecioConDescuento(precioMigasSabrosas).ToString();
+        }
+
+        if (textoPrecioRegateo != null)
+        {
+            if (nivelRegateo >= nivelMaximoRegateo)
+                textoPrecioRegateo.text = "MAX";
+            else
+                textoPrecioRegateo.text = precioRegateo.ToString();
         }
     }
 }
