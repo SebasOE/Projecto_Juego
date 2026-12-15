@@ -20,6 +20,9 @@ public class ShopUI : MonoBehaviour
     public float dinero = 20f;
     public float valorMigaja = 1f;
 
+    public int migajasTotales = 0;
+    public float dineroTotal = 0f;
+
     [Header("Mejora caminar")]
     public int precioCaminar = 100;
     public int aumentoPrecioCaminar = 50;
@@ -88,6 +91,8 @@ public class ShopUI : MonoBehaviour
         float ganancias = migajas * valorMigaja;
 
         dinero += ganancias;
+        dineroTotal += ganancias;
+        migajasTotales += migajas;
         migajas = 0;
 
         ActualizarTextos();
