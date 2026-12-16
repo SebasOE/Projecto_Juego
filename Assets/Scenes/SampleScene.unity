@@ -8360,7 +8360,7 @@ PrefabInstance:
       addedObject: {fileID: 1844650344}
     - targetCorrespondingSourceObject: {fileID: 2865072913911577012, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1844650350}
+      addedObject: {fileID: 1844650349}
   m_SourcePrefab: {fileID: -308168388837055645, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
 --- !u!1 &1219905936
 GameObject:
@@ -9512,6 +9512,11 @@ MonoBehaviour:
   maxCameraAngle: 60
   rotationSpeed: 10
   animadorHormiga: {fileID: 1021741375}
+  modeloHormiga: {fileID: 0}
+  pendienteMaxima: 55
+  suavizadoInclinacion: 12
+  fondoAvisoRecogida: {fileID: 0}
+  fuenteAvisoRecogida: {fileID: 0}
 --- !u!65 &1404354873
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10953,6 +10958,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1732237308 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7098434742554855054, guid: 32c562e7f062a7f4ba8e171174bfdefc, type: 3}
+  m_PrefabInstance: {fileID: 1205172585}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1745968028 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 8121c6ff4b0b55f4599cc93ca7eed05b, type: 3}
@@ -11353,6 +11363,11 @@ MonoBehaviour:
   maxCameraAngle: 60
   rotationSpeed: 10
   animadorHormiga: {fileID: 1844650348}
+  modeloHormiga: {fileID: 1732237308}
+  pendienteMaxima: 55
+  suavizadoInclinacion: 12
+  fondoAvisoRecogida: {fileID: 21300000, guid: 1a79583b3aa6dd04c9e00e29dc2603f0, type: 3}
+  fuenteAvisoRecogida: {fileID: 12800000, guid: f6de98dddbf725b4d869fa077f9e96f0, type: 3}
 --- !u!54 &1844650346
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11416,8 +11431,8 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!65 &1844650350
-BoxCollider:
+--- !u!136 &1844650349
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -11434,9 +11449,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 21.000061, y: 5.9999847, z: 26.000004}
-  m_Center: {x: 5, y: -2.5, z: 7.5}
+  serializedVersion: 2
+  m_Radius: 3.216176
+  m_Height: 15.262876
+  m_Direction: 2
+  m_Center: {x: 0.35729408, y: -2.7814245, z: -3.926456}
 --- !u!1 &1847877565
 GameObject:
   m_ObjectHideFlags: 0
