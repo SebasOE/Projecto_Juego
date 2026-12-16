@@ -8,6 +8,7 @@ public class GeneradorMigajas : MonoBehaviour
     public int cantidadMigajas = 300;
     public float alturaMigaja = 0.55f;
     public float tamañoMigaja = 1.5f;
+    public float alturaMinima = -100f;
 
     void Start()
     {
@@ -46,8 +47,10 @@ public class GeneradorMigajas : MonoBehaviour
 
             if (zonaSpawn.Raycast(rayo, out RaycastHit impacto, 1000f))
             {
-                Vector3 posicion = impacto.point +
-                                   Vector3.up * alturaMigaja;
+                if (impacto.point.y < alturaMinima)
+                    continue;
+
+                Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
 
                 GameObject migaja = Instantiate(prefabMigaja, posicion, Quaternion.identity);
 
@@ -57,7 +60,6 @@ public class GeneradorMigajas : MonoBehaviour
             }
         }
 
-        Debug.Log("Migajas generadas: " + generadas +
-                  " de " + cantidadMigajas);
+        Debug.Log("Migajas generadas: " + generadas + " de " + cantidadMigajas);
     }
 }
