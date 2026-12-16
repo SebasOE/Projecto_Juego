@@ -68,6 +68,11 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
+        if(Time.timeScale == 0f)
+        {
+            return;
+        }
+
         // SI LA TIENDA ESTA ABIERTA, NO CONTROLAR AL JUGADOR
         if (shopUI != null && shopUI.TiendaAbierta)
         {
@@ -87,13 +92,6 @@ public class PlayerMovement : MonoBehaviour
             Keyboard.current.rightCtrlKey.wasPressedThisFrame)
         {
             rotateWithCamera = !rotateWithCamera;
-        }
-
-        // ESC PARA LIBERAR RATON
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
         }
 
         // CLIC PARA RECUPERAR RATON SOLO SI NO HAY TIENDA ABIERTA
