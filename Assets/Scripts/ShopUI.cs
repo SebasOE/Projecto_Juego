@@ -13,10 +13,13 @@ public class ShopUI : MonoBehaviour
     public TMP_Text textoPrecioAlmacenamiento;
     public TMP_Text textoPrecioMigasSabrosas;
     public TMP_Text textoPrecioRegateo;
+    public TMP_Text textoObjetivo;
 
     [Header("Mochila")]
     public int migajas = 0;
     public int capacidadMaxima = 20;
+    public int migajasRecogidas = 0;
+    public int migajasObjetivo = 1000;
 
     [Header("Dinero")]
     public float dinero = 0f;
@@ -28,6 +31,7 @@ public class ShopUI : MonoBehaviour
     [Header("Mejora caminar")]
     public int precioCaminar = 30;
     public int aumentoPrecioCaminar = 20;
+    public float aumentoVelocidad = 1f;
 
     [Header("Mejora almacenamiento")]
     public int precioAlmacenamiento = 25;
@@ -88,6 +92,7 @@ public class ShopUI : MonoBehaviour
         }
 
         migajas++;
+        migajasRecogidas++;
         ActualizarTextos();
 
         return true;
@@ -171,7 +176,7 @@ public class ShopUI : MonoBehaviour
 
         dinero -= precio;
 
-        jugador.currentSpeed *= 1.011f;
+        jugador.currentSpeed += aumentoVelocidad;
 
         precioCaminar += aumentoPrecioCaminar;
 
@@ -287,6 +292,12 @@ public class ShopUI : MonoBehaviour
                 textoPrecioRegateo.text = "MAX";
             else
                 textoPrecioRegateo.text = precioRegateo.ToString();
+        }
+
+        if (textoObjetivo != null)
+        {
+            textoObjetivo.text =
+                migajasRecogidas + " / " + migajasObjetivo;
         }
     }
 }

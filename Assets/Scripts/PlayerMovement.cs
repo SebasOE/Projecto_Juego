@@ -176,6 +176,21 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 velocity = direction * movementSpeed;
 
+        ComprobarSuelo();
+
+        if (!grounded && velocity.sqrMagnitude > 0.01f)
+        {
+            RaycastHit golpe;
+
+            if (rb.SweepTest(velocity.normalized, out golpe,
+                velocity.magnitude * Time.fixedDeltaTime + 0.05f,
+                QueryTriggerInteraction.Ignore))
+            {
+                velocity = Vector3.ProjectOnPlane(velocity, golpe.normal);
+                velocity.y = 0f;
+            }
+        }
+
         rb.linearVelocity = new Vector3(
             velocity.x,
             rb.linearVelocity.y,
