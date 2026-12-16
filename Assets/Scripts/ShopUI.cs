@@ -95,6 +95,14 @@ public class ShopUI : MonoBehaviour
         migajasRecogidas++;
         ActualizarTextos();
 
+        if (migajasRecogidas >= migajasObjetivo)
+        {
+            VictoriaUI victoria = FindFirstObjectByType<VictoriaUI>();
+
+            if (victoria != null)
+                victoria.MostrarVictoria();
+        }
+
         return true;
     }
 
