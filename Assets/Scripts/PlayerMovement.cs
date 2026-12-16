@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,33 +27,45 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Animacion")]
     public Animator animadorHormiga;
+    [SerializeField] private Transform modeloHormiga;
+    [SerializeField, Range(0f, 75f)] private float pendienteMaxima = 55f;
+    [SerializeField, Min(0f)] private float suavizadoInclinacion = 12f;
+
+    [Header("Aviso de recogida")]
+    [SerializeField] private Sprite fondoAvisoRecogida;
+    [SerializeField] private Font fuenteAvisoRecogida;
 
     private Rigidbody rb;
     private Collider playerCollider;
     private Camera playerCamera;
     private ShopUI shopUI;
-
     private Vector2 movementInput;
-
     private float cameraYaw;
     private float cameraPitch = 15f;
+    private bool rotateWithCamera;
 
-    private bool rotateWithCamera = false;
-    private bool grounded = false;
+    private readonly RaycastHit[] impactosSuelo = new RaycastHit[16];
+    private Vector3 normalContacto;
+    private Vector3 normalSuelo = Vector3.up;
+    private Vector3 normalVisual = Vector3.up;
+    private Quaternion rotacionOriginalModelo;
+    private EventCrumb migaCercana;
+    private GUIStyle estiloAviso;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         playerCollider = GetComponent<Collider>();
         playerCamera = Camera.main;
-
         shopUI = FindFirstObjectByType<ShopUI>();
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-
         currentSpeed = walkSpeed;
+
+        if (modeloHormiga != null)
+            rotacionOriginalModelo = modeloHormiga.localRotation;
 
         if (playerCamera != null)
             cameraYaw = playerCamera.transform.eulerAngles.y;
@@ -65,209 +76,199 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current == null)
+        Keyboard teclado = Keyboard.current;
+        migaCercana = null;
+        if (teclado == null || Time.timeScale == 0f)
             return;
 
-        if(Time.timeScale == 0f)
-        {
-            return;
-        }
-
-        // SI LA TIENDA ESTA ABIERTA, NO CONTROLAR AL JUGADOR
         if (shopUI != null && shopUI.TiendaAbierta)
         {
             movementInput = Vector2.zero;
-
             if (animadorHormiga != null)
                 animadorHormiga.SetBool("Walking", false);
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
             return;
         }
 
-        // ACTIVAR Y DESACTIVAR SEGUIMIENTO DE CAMARA
-        if (Keyboard.current.leftCtrlKey.wasPressedThisFrame ||
-            Keyboard.current.rightCtrlKey.wasPressedThisFrame)
-        {
+        if (teclado.leftCtrlKey.wasPressedThisFrame || teclado.rightCtrlKey.wasPressedThisFrame)
             rotateWithCamera = !rotateWithCamera;
-        }
 
-        // CLIC PARA RECUPERAR RATON SOLO SI NO HAY TIENDA ABIERTA
-        if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame &&
-            Cursor.lockState != CursorLockMode.Locked)
+        Mouse raton = Mouse.current;
+        if (raton != null && raton.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
-        if (Cursor.lockState == CursorLockMode.Locked &&
-            Mouse.current != null)
+        if (raton != null && Cursor.lockState == CursorLockMode.Locked)
         {
-            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-
+            Vector2 mouseDelta = raton.delta.ReadValue();
             cameraYaw += mouseDelta.x * mouseSensitivity;
-            cameraPitch -= mouseDelta.y * mouseSensitivity;
-
-            cameraPitch = Mathf.Clamp(
-                cameraPitch,
-                minCameraAngle,
-                maxCameraAngle
-            );
+            cameraPitch = Mathf.Clamp(cameraPitch - mouseDelta.y * mouseSensitivity, minCameraAngle, maxCameraAngle);
         }
 
         movementInput = Vector2.zero;
-
-        if (Keyboard.current.wKey.isPressed ||
-            Keyboard.current.upArrowKey.isPressed)
+        if (teclado.wKey.isPressed || teclado.upArrowKey.isPressed)
             movementInput.y += 1;
-
-        if (Keyboard.current.sKey.isPressed ||
-            Keyboard.current.downArrowKey.isPressed)
+        if (teclado.sKey.isPressed || teclado.downArrowKey.isPressed)
             movementInput.y -= 1;
-
-        if (Keyboard.current.aKey.isPressed ||
-            Keyboard.current.leftArrowKey.isPressed)
+        if (teclado.aKey.isPressed || teclado.leftArrowKey.isPressed)
             movementInput.x -= 1;
-
-        if (Keyboard.current.dKey.isPressed ||
-            Keyboard.current.rightArrowKey.isPressed)
+        if (teclado.dKey.isPressed || teclado.rightArrowKey.isPressed)
             movementInput.x += 1;
 
-        movementInput = Vector2.ClampMagnitude(
-            movementInput,
-            1f
-        );
-
+        movementInput = Vector2.ClampMagnitude(movementInput, 1f);
         if (animadorHormiga != null)
+            animadorHormiga.SetBool("Walking", movementInput.sqrMagnitude > 0.01f);
+
+        migaCercana = EventCrumb.BuscarCercana(transform.position);
+        if (migaCercana != null && teclado.eKey.wasPressedThisFrame)
         {
-            bool seMueve = movementInput.sqrMagnitude > 0.01f;
-            animadorHormiga.SetBool("Walking", seMueve);
+            if (shopUI == null)
+                shopUI = FindFirstObjectByType<ShopUI>();
+
+            if (migaCercana.Recoger(shopUI))
+                migaCercana = null;
         }
     }
 
     void FixedUpdate()
     {
-        Quaternion cameraRotation =
-            Quaternion.Euler(0f, cameraYaw, 0f);
-
-        Vector3 forward =
-            cameraRotation * Vector3.forward;
-
-        Vector3 right =
-            cameraRotation * Vector3.right;
-
-        Vector3 direction =
-            forward * movementInput.y +
-            right * movementInput.x;
-
+        Quaternion cameraRotation = Quaternion.Euler(0f, cameraYaw, 0f);
+        Vector3 direction = cameraRotation * new Vector3(movementInput.x, 0f, movementInput.y);
         float movementSpeed = currentSpeed;
+        Keyboard teclado = Keyboard.current;
+        if (teclado != null && (teclado.leftShiftKey.isPressed || teclado.rightShiftKey.isPressed) && walkSpeed > 0f)
+            movementSpeed *= runSpeed / walkSpeed;
 
-        if (Keyboard.current != null &&
-            (Keyboard.current.leftShiftKey.isPressed ||
-             Keyboard.current.rightShiftKey.isPressed))
-        {
-            movementSpeed = currentSpeed * (runSpeed / walkSpeed);
-        }
-
+        bool grounded = ComprobarSuelo(out normalSuelo);
         Vector3 velocity = direction * movementSpeed;
-
-        ComprobarSuelo();
-
-        if (!grounded && velocity.sqrMagnitude > 0.01f)
+        if (grounded)
         {
-            RaycastHit golpe;
-
-            if (rb.SweepTest(velocity.normalized, out golpe,
-                velocity.magnitude * Time.fixedDeltaTime + 0.05f,
-                QueryTriggerInteraction.Ignore))
+            velocity = Vector3.ProjectOnPlane(direction, normalSuelo).normalized * velocity.magnitude;
+            if (rb.useGravity)
+                rb.AddForce(-Vector3.ProjectOnPlane(Physics.gravity, normalSuelo), ForceMode.Acceleration);
+        }
+        else
+        {
+            if (velocity.sqrMagnitude > 0.01f && rb.SweepTest(velocity.normalized, out RaycastHit golpe,
+                velocity.magnitude * Time.fixedDeltaTime + 0.05f, QueryTriggerInteraction.Ignore))
             {
                 velocity = Vector3.ProjectOnPlane(velocity, golpe.normal);
-                velocity.y = 0f;
             }
+
+            velocity.y = rb.linearVelocity.y;
         }
+        rb.linearVelocity = velocity;
 
-        rb.linearVelocity = new Vector3(
-            velocity.x,
-            rb.linearVelocity.y,
-            velocity.z
-        );
-
-        // ROTACION DEL JUGADOR
         if (rotateWithCamera)
-        {
-            Quaternion targetRotation =
-                Quaternion.Euler(0f, cameraYaw, 0f);
+            rb.MoveRotation(Quaternion.Slerp(rb.rotation, cameraRotation, rotationSpeed * Time.fixedDeltaTime));
+    }
 
-            rb.MoveRotation(
-                Quaternion.Slerp(
-                    rb.rotation,
-                    targetRotation,
-                    rotationSpeed * Time.fixedDeltaTime
-                )
-            );
+    void OnCollisionEnter(Collision collision)
+    {
+        OnCollisionStay(collision);
+    }
+
+    void OnCollisionStay(Collision collision)
+    {
+        if ((groundMask.value & (1 << collision.collider.gameObject.layer)) == 0)
+            return;
+
+        float minimoY = Mathf.Cos(pendienteMaxima * Mathf.Deg2Rad);
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            Vector3 normal = collision.GetContact(i).normal;
+            if (normal.y >= minimoY && normal.y > normalContacto.y)
+                normalContacto = normal;
         }
     }
 
-    void ComprobarSuelo()
+    bool ComprobarSuelo(out Vector3 normal)
     {
+        normal = normalContacto;
+        normalContacto = Vector3.zero;
+        if (normal.y > 0f)
+            return true;
+
         Bounds bounds = playerCollider.bounds;
+        float distancia = bounds.extents.y + 0.16f;
+        int cantidad = Physics.RaycastNonAlloc(bounds.center, Vector3.down, impactosSuelo, distancia,
+            groundMask, QueryTriggerInteraction.Ignore);
+        float masCercano = float.PositiveInfinity;
+        float minimoY = Mathf.Cos(pendienteMaxima * Mathf.Deg2Rad);
+        normal = Vector3.up;
 
-        Vector3 origen = bounds.center +
-            Vector3.up * (bounds.extents.y + 0.05f);
+        for (int i = 0; i < cantidad; i++)
+        {
+            RaycastHit impacto = impactosSuelo[i];
+            if (impacto.rigidbody == rb || impacto.normal.y < minimoY || impacto.distance >= masCercano)
+                continue;
 
-        float distancia = bounds.extents.y * 2f + 0.2f;
-
-        int mascara = groundMask.value & ~(1 << gameObject.layer);
-
-        grounded = Physics.Raycast(
-            origen,
-            Vector3.down,
-            distancia,
-            mascara,
-            QueryTriggerInteraction.Ignore
-        );
+            masCercano = impacto.distance;
+            normal = impacto.normal;
+        }
+        return masCercano < float.PositiveInfinity;
     }
 
     void LateUpdate()
     {
+        if (modeloHormiga != null)
+        {
+            float mezcla = 1f - Mathf.Exp(-suavizadoInclinacion * Time.deltaTime);
+            normalVisual = Vector3.Slerp(normalVisual, normalSuelo, mezcla);
+            Transform padre = modeloHormiga.parent;
+            Vector3 normalLocal = padre.InverseTransformDirection(normalVisual);
+            modeloHormiga.localRotation = Quaternion.FromToRotation(Vector3.up, normalLocal) * rotacionOriginalModelo;
+        }
+
         if (playerCamera == null)
             return;
 
-        Vector3 target =
-            transform.position +
-            Vector3.up * cameraHeight;
-
-        Quaternion rotation =
-            Quaternion.Euler(
-                cameraPitch,
-                cameraYaw,
-                0f
-            );
-
-        Vector3 offset =
-            rotation * new Vector3(
-                0f,
-                0f,
-                -cameraDistance
-            );
-
-        playerCamera.transform.position = target + offset;
+        Vector3 target = transform.position + Vector3.up * cameraHeight;
+        Quaternion rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+        playerCamera.transform.position = target + rotation * new Vector3(0f, 0f, -cameraDistance);
         playerCamera.transform.LookAt(target);
+    }
+
+    void OnGUI()
+    {
+        if (Event.current.type != EventType.Repaint || migaCercana == null || Time.timeScale == 0f ||
+            (shopUI != null && shopUI.TiendaAbierta))
+            return;
+
+        if (estiloAviso == null)
+        {
+            estiloAviso = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontStyle = FontStyle.Bold,
+                richText = false
+            };
+            if (fuenteAvisoRecogida != null)
+                estiloAviso.font = fuenteAvisoRecogida;
+        }
+
+        float escala = Mathf.Clamp(Screen.height / 1080f, 0.45f, 2f);
+        float ancho = Mathf.Min(330f * escala, Screen.width - 16f);
+        float alto = ancho * (98f / 379f);
+        Rect placa = new Rect((Screen.width - ancho) * 0.5f, Screen.height - 44f * escala - alto, ancho, alto);
+        if (fondoAvisoRecogida != null)
+            GUI.DrawTexture(placa, fondoAvisoRecogida.texture, ScaleMode.StretchToFill, true);
+
+        estiloAviso.fontSize = Mathf.Max(11, Mathf.RoundToInt(ancho * 0.075f));
+        estiloAviso.normal.textColor = new Color32(45, 22, 10, 255);
+        Rect sombra = new Rect(placa.x, placa.y + 2f * escala, placa.width, placa.height);
+        GUI.Label(sombra, "E  PARA RECOGER", estiloAviso);
+        estiloAviso.normal.textColor = new Color32(255, 242, 207, 255);
+        GUI.Label(placa, "E  PARA RECOGER", estiloAviso);
     }
 
     public void IncreaseSpeed()
     {
-        currentSpeed += speedIncreasePerCrumb;
-        currentSpeed = Mathf.Min(currentSpeed, maxSpeed);
-
-        currentSpeed = Mathf.Min(
-            currentSpeed,
-            maxSpeed
-        );
-
+        currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerCrumb, maxSpeed);
         Debug.Log("Velocidad actual: " + currentSpeed);
     }
 }
