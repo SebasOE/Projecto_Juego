@@ -5,6 +5,8 @@ public class VidaHormiga : MonoBehaviour
     [Header("Muerte")]
     public float alturaMuerte = -66f;
 
+    public Collider zonaSegura;
+
     private Rigidbody rb;
     private bool estaMuerta = false;
 
@@ -17,6 +19,9 @@ public class VidaHormiga : MonoBehaviour
     {
         if (estaMuerta || transform.position.y > alturaMuerte)
             return;
+
+        if (zonaSegura != null && zonaSegura.bounds.Contains(transform.position))
+        return;
 
         foreach (ContactPoint contacto in collision.contacts)
         {
