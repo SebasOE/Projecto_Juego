@@ -5498,7 +5498,7 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &1795285932
 MonoBehaviour:

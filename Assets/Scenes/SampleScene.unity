@@ -1666,6 +1666,7 @@ GameObject:
   - component: {fileID: 230789858}
   - component: {fileID: 230789857}
   - component: {fileID: 230789856}
+  - component: {fileID: 230789859}
   m_Layer: 5
   m_Name: BotonCerrarTienda
   m_TagString: Untagged
@@ -1787,6 +1788,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230789854}
   m_CullTransparentMesh: 1
+--- !u!114 &230789859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230789854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
+  sonidoClic: {fileID: 0}
 --- !u!1 &239094364
 GameObject:
   m_ObjectHideFlags: 0
@@ -1873,6 +1891,7 @@ GameObject:
   - component: {fileID: 247154225}
   - component: {fileID: 247154224}
   - component: {fileID: 247154223}
+  - component: {fileID: 247154226}
   m_Layer: 5
   m_Name: precioAlmacenamiento
   m_TagString: Untagged
@@ -1999,6 +2018,23 @@ RectTransform:
   m_AnchoredPosition: {x: -120, y: 65}
   m_SizeDelta: {x: 198, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &247154226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247154222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 0}
+  sonidoClic: {fileID: 0}
 --- !u!1 &263987203
 GameObject:
   m_ObjectHideFlags: 0
@@ -3169,7 +3205,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &377404924
 GameObject:
@@ -4740,7 +4776,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &543055541
 MonoBehaviour:
@@ -6134,7 +6170,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &683086221
 GameObject:
@@ -7630,7 +7666,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &862574115
 MonoBehaviour:
@@ -7737,6 +7773,7 @@ GameObject:
   - component: {fileID: 885833093}
   - component: {fileID: 885833095}
   - component: {fileID: 885833094}
+  - component: {fileID: 885833096}
   m_Layer: 5
   m_Name: precioMigasSabrosas
   m_TagString: Untagged
@@ -7863,6 +7900,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885833092}
   m_CullTransparentMesh: 1
+--- !u!114 &885833096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885833092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 0}
+  sonidoClic: {fileID: 0}
 --- !u!1 &925852408
 GameObject:
   m_ObjectHideFlags: 0
@@ -10054,6 +10108,7 @@ GameObject:
   - component: {fileID: 1279226242}
   - component: {fileID: 1279226241}
   - component: {fileID: 1279226240}
+  - component: {fileID: 1279226243}
   m_Layer: 5
   m_Name: DEPO
   m_TagString: Untagged
@@ -10175,6 +10230,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1279226238}
   m_CullTransparentMesh: 1
+--- !u!114 &1279226243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279226238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
+  sonidoClic: {fileID: 0}
 --- !u!1 &1300565568
 GameObject:
   m_ObjectHideFlags: 0
@@ -10557,7 +10629,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &1338854497
 MonoBehaviour:
@@ -12627,7 +12699,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1680034274
 GameObject:
@@ -12928,6 +13000,7 @@ GameObject:
   - component: {fileID: 1784408211}
   - component: {fileID: 1784408212}
   - component: {fileID: 1784408213}
+  - component: {fileID: 1784408214}
   m_Layer: 5
   m_Name: precioCaminar
   m_TagString: Untagged
@@ -13054,6 +13127,23 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1784408214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784408210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 0}
+  sonidoClic: {fileID: 0}
 --- !u!1 &1792344461
 GameObject:
   m_ObjectHideFlags: 0
@@ -14525,6 +14615,7 @@ GameObject:
   - component: {fileID: 1935818016}
   - component: {fileID: 1935818018}
   - component: {fileID: 1935818017}
+  - component: {fileID: 1935818019}
   m_Layer: 5
   m_Name: precioRegateo
   m_TagString: Untagged
@@ -14651,6 +14742,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1935818015}
   m_CullTransparentMesh: 1
+--- !u!114 &1935818019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935818015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escalaEncima: 1.08
+  escalaPulsado: 0.95
+  velocidad: 12
+  sonidoEncima: {fileID: 0}
+  sonidoClic: {fileID: 0}
 --- !u!1 &1956576740
 GameObject:
   m_ObjectHideFlags: 0
@@ -14800,7 +14908,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1971038286
 GameObject:
@@ -16650,7 +16758,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &2140320471
 GameObject:
