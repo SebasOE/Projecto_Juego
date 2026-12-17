@@ -9,10 +9,12 @@ public class VidaHormiga : MonoBehaviour
 
     private Rigidbody rb;
     private bool estaMuerta = false;
+    private Vector3 inicio;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        inicio = transform.position;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -35,6 +37,12 @@ public class VidaHormiga : MonoBehaviour
 
     void Morir()
     {
+        if (ModoJuego.cooperativo)
+        {
+            Reaparecer();
+            return;
+        }
+
         estaMuerta = true;
 
         Debug.Log("¡La hormiga ha muerto!");
@@ -64,5 +72,18 @@ public class VidaHormiga : MonoBehaviour
         {
             Debug.LogError("No se encuentra MuerteUI.");
         }
+    }
+
+    void Reaparecer()
+    {
+        Debug.Log(name + " ha caido y vuelve al inicio.");
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.position = inicio;
+        }
+
+        transform.position = inicio;
     }
 }

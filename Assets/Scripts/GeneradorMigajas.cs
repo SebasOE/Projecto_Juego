@@ -22,7 +22,7 @@ public class GeneradorMigajas : MonoBehaviour
             return;
         }
 
-        reponerEnCooperativo = gameObject.scene.name == PlayerMovement.EscenaCooperativa;
+        reponerEnCooperativo = gameObject.scene.name == PlayerMovement.EscenaCooperativa && ModoJuego.cooperativo;
         int generadas = GenerarMigajas(cantidadMigajas);
         Debug.Log("Migajas generadas: " + generadas + " de " + cantidadMigajas);
     }

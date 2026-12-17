@@ -59,7 +59,7 @@ public class ShopUI : MonoBehaviour
 
     void Start()
     {
-        if (gameObject.scene.name == PlayerMovement.EscenaCooperativa)
+        if (gameObject.scene.name == PlayerMovement.EscenaCooperativa && ModoJuego.cooperativo)
             migajasObjetivo = 2500;
         if (panelTienda != null)
             panelTienda.SetActive(false);
@@ -132,7 +132,7 @@ public class ShopUI : MonoBehaviour
 
         tiendaAbierta = true;
         frameApertura = Time.frameCount;
-        if (gameObject.scene.name == PlayerMovement.EscenaCooperativa)
+        if (gameObject.scene.name == PlayerMovement.EscenaCooperativa && ModoJuego.cooperativo)
         {
             eventosTienda = EventSystem.current;
             if (eventosTienda != null)
