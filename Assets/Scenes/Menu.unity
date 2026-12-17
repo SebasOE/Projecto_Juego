@@ -383,8 +383,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &172293235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -877,8 +877,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Teclado y rat\xF3n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1143,8 +1143,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Multijugador
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1280,8 +1280,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "J1: WASD y rat\xF3n \xB7 J2: flechas y Enter"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1664,8 +1664,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &1119540831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1681,8 +1681,8 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &1129901404
 GameObject:
   m_ObjectHideFlags: 0
@@ -1742,8 +1742,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: JUGAR
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1835,8 +1835,8 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!222 &1239670711
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1986,8 +1986,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &1329927934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2186,8 +2186,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xBFC\xF3mo quer\xE9is jugar?"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2279,8 +2279,8 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &1721894851
 GameObject:
   m_ObjectHideFlags: 0
@@ -2340,8 +2340,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Un jugador
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2925,8 +2925,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volver
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
