@@ -1,7 +1,7 @@
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Hace que el boton crezca un poco al pasar el raton y se hunda al pulsarlo
 public class BotonMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
     public float escalaEncima = 1.08f;
@@ -20,10 +20,12 @@ public class BotonMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         escalaNormal = transform.localScale;
 
         audioSource = GetComponent<AudioSource>();
+
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
 
         audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
     }
 
     void Update()
@@ -39,7 +41,7 @@ public class BotonMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         escalaObjetivo = escalaEncima;
 
-        if (sonidoEncima != null)
+        if (sonidoEncima != null && audioSource != null)
             audioSource.PlayOneShot(sonidoEncima);
     }
 
@@ -52,7 +54,7 @@ public class BotonMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         escalaObjetivo = escalaPulsado;
 
-        if (sonidoClic != null)
+        if (sonidoClic != null && audioSource != null)
             audioSource.PlayOneShot(sonidoClic);
     }
 

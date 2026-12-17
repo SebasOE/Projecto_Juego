@@ -383,7 +383,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &172293235
 MonoBehaviour:
@@ -1664,7 +1664,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &1119540831
 MonoBehaviour:
@@ -1681,7 +1681,7 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1129901404
 GameObject:
@@ -1835,7 +1835,7 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!222 &1239670711
 CanvasRenderer:
@@ -1986,7 +1986,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!114 &1329927934
 MonoBehaviour:
@@ -2279,7 +2279,7 @@ MonoBehaviour:
   escalaEncima: 1.05
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1721894851
 GameObject:

@@ -1540,7 +1540,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1788584413
 GameObject:
@@ -1691,7 +1691,7 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
   sonidoClic: {fileID: 0}
 --- !u!1 &1826252286
 GameObject:
