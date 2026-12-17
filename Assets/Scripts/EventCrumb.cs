@@ -7,6 +7,7 @@ public class EventCrumb : MonoBehaviour
     public float distanciaRecogida = 5f;
 
     private static readonly HashSet<EventCrumb> migasActivas = new HashSet<EventCrumb>();
+    internal static int CantidadActivas => migasActivas.Count;
 
     void OnEnable()
     {
@@ -37,16 +38,11 @@ public class EventCrumb : MonoBehaviour
 
     internal bool Recoger(ShopUI tienda)
     {
-        if (tienda == null)
+        if (tienda == null || !migasActivas.Contains(this) || !tienda.AgregarMigaja())
             return false;
 
-        if (!tienda.AgregarMigaja())
-        {
-            Debug.Log("¡Almacenamiento lleno!");
-            return false;
-        }
-
-        Debug.Log("¡Migaja recogida!");
+        // Destroy se aplica al final del frame. Retirar la miga ahora evita que J2 la cuente otra vez.
+        migasActivas.Remove(this);
         Destroy(gameObject);
         return true;
     }

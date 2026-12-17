@@ -10,56 +10,52 @@ public class GeneradorMigajas : MonoBehaviour
     public float tamañoMigaja = 1.5f;
     public float alturaMinima = -100f;
 
-    void Start()
-    {
-        GenerarMigajas();
-    }
+    private bool reponerEnCooperativo;
+    private float siguienteReposicion;
 
-    void GenerarMigajas()
+    void Start()
     {
         if (prefabMigaja == null || zonaSpawn == null)
         {
             Debug.LogError("Falta asignar el prefab o la zona de aparición.");
+            enabled = false;
             return;
         }
 
+        reponerEnCooperativo = gameObject.scene.name == PlayerMovement.EscenaCooperativa;
+        int generadas = GenerarMigajas(cantidadMigajas);
+        Debug.Log("Migajas generadas: " + generadas + " de " + cantidadMigajas);
+    }
+
+    void Update()
+    {
+        if (!reponerEnCooperativo || Time.time < siguienteReposicion)
+            return;
+
+        siguienteReposicion = Time.time + 3f;
+        int faltan = cantidadMigajas - EventCrumb.CantidadActivas;
+        if (faltan > 0)
+            GenerarMigajas(Mathf.Min(faltan, 24));
+    }
+
+    private int GenerarMigajas(int cantidad)
+    {
         Bounds limites = zonaSpawn.bounds;
-
         int generadas = 0;
-        int intentos = 0;
-        int maxIntentos = cantidadMigajas * 30;
-
-        while (generadas < cantidadMigajas &&
-               intentos < maxIntentos)
+        for (int intento = 0; generadas < cantidad && intento < cantidad * 30; intento++)
         {
-            intentos++;
-
             float x = Random.Range(limites.min.x, limites.max.x);
             float z = Random.Range(limites.min.z, limites.max.z);
+            var origen = new Vector3(x, limites.max.y + 50f, z);
+            if (!zonaSpawn.Raycast(new Ray(origen, Vector3.down), out RaycastHit impacto, 1000f) ||
+                impacto.point.y < alturaMinima || (reponerEnCooperativo && impacto.normal.y < 0.6f))
+                continue;
 
-            Vector3 origen = new Vector3(
-                x,
-                limites.max.y + 50f,
-                z
-            );
-
-            Ray rayo = new Ray(origen, Vector3.down);
-
-            if (zonaSpawn.Raycast(rayo, out RaycastHit impacto, 1000f))
-            {
-                if (impacto.point.y < alturaMinima)
-                    continue;
-
-                Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
-
-                GameObject migaja = Instantiate(prefabMigaja, posicion, Quaternion.identity);
-
-                migaja.transform.localScale *= tamañoMigaja;
-
-                generadas++;
-            }
+            Vector3 posicion = impacto.point + Vector3.up * alturaMigaja;
+            GameObject migaja = Instantiate(prefabMigaja, posicion, Quaternion.identity);
+            migaja.transform.localScale *= tamañoMigaja;
+            generadas++;
         }
-
-        Debug.Log("Migajas generadas: " + generadas + " de " + cantidadMigajas);
+        return generadas;
     }
 }

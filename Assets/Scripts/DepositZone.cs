@@ -1,80 +1,19 @@
-
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Collider))]
 public class DepositZone : MonoBehaviour
 {
-    private bool hormigaCerca = false;
-    private ShopUI tienda;
+    private Collider zona;
 
-    void Start()
+    void Awake()
     {
-        tienda = FindFirstObjectByType<ShopUI>();
+        zona = GetComponent<Collider>();
     }
 
-    private bool EsHormiga(Collider other)
+    internal bool Contiene(Collider jugador)
     {
-        return other.CompareTag("Player") ||
-               other.transform.root.CompareTag("Player");
+        return isActiveAndEnabled && zona != null && zona.enabled && jugador != null && jugador.enabled &&
+            Physics.ComputePenetration(zona, zona.transform.position, zona.transform.rotation,
+                jugador, jugador.transform.position, jugador.transform.rotation, out _, out _);
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (EsHormiga(other))
-            hormigaCerca = true;
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (EsHormiga(other))
-        {
-            hormigaCerca = false;
-
-            if (tienda != null)
-                tienda.CerrarTienda();
-        }
-    }
-
-    void Update()
-    {
-        if (!hormigaCerca || Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            if (tienda == null)
-                tienda = FindFirstObjectByType<ShopUI>();
-
-            if (tienda != null)
-            {
-                tienda.AbrirTienda();
-            }
-        }
-    }
-
-  
-void OnGUI()
-{
-    if (hormigaCerca)
-    {
-        GUIStyle estilo = new GUIStyle();
-
-        estilo.fontSize = 28;
-        estilo.fontStyle = FontStyle.Bold;
-        estilo.normal.textColor = Color.white;
-        estilo.alignment = TextAnchor.MiddleCenter;
-
-        GUI.Label(
-            new Rect(
-                Screen.width / 2 - 250,
-                Screen.height - 140,
-                500,
-                60
-            ),
-            "E - ABRIR TIENDA",
-            estilo
-        );
-    }
-}
-
 }
