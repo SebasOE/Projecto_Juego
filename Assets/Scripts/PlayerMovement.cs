@@ -51,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
     private float cameraPitch = 15f;
     private bool rotateWithCamera;
     private bool enDeposito;
+    private bool ControlTanque => jugadorDos || cooperativo;
 
     private readonly RaycastHit[] impactos = new RaycastHit[16];
     private Vector3 normalContacto;
@@ -66,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
         playerCollider = GetComponent<Collider>();
         shopUI = FindFirstObjectByType<ShopUI>();
         zonasDeposito = FindObjectsByType<DepositZone>(FindObjectsSortMode.None);
-        cooperativo = gameObject.scene.name == EscenaCooperativa;
+        cooperativo = gameObject.scene.name == EscenaCooperativa && ModoJuego.cooperativo;
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -87,7 +88,10 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraYaw = playerCamera.transform.eulerAngles.y;
             if (cooperativo)
+            {
                 CrearSegundoJugador();
+                cameraPitch = 19f;
+            }
         }
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -111,7 +115,7 @@ public class PlayerMovement : MonoBehaviour
         playerCamera.rect = new Rect(0f, 0f, 0.5f, 1f);
         segundaCamara.rect = new Rect(0.5f, 0f, 0.5f, 1f);
         segundo.playerCamera = segundaCamara;
-#if UNITY_EDITOR
+#if UNITY_EDITOR && PRUEBA_COOP
         StartCoroutine(VerificarCooperativo(segundo));
 #endif
     }
@@ -153,7 +157,8 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            LeerCamaraPrincipal(teclado);
+            if (!cooperativo)
+                LeerCamaraPrincipal(teclado);
             movementInput.x = Eje(teclado.dKey.isPressed || (!cooperativo && teclado.rightArrowKey.isPressed),
                 teclado.aKey.isPressed || (!cooperativo && teclado.leftArrowKey.isPressed));
             movementInput.y = Eje(teclado.wKey.isPressed || (!cooperativo && teclado.upArrowKey.isPressed),
@@ -163,7 +168,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (animadorHormiga != null)
-            animadorHormiga.SetBool("Walking", jugadorDos ? movementInput.y != 0f : movementInput.sqrMagnitude > 0.01f);
+            animadorHormiga.SetBool("Walking", ControlTanque ? movementInput.y != 0f : movementInput.sqrMagnitude > 0.01f);
 
         if (shopUI == null)
             return;
@@ -215,7 +220,7 @@ public class PlayerMovement : MonoBehaviour
 
         Quaternion rumboCamara = Quaternion.Euler(0f, cameraYaw, 0f);
         Vector3 direction;
-        if (jugadorDos)
+        if (ControlTanque)
         {
             float giro = movementInput.x * VelocidadGiroJ2 * Time.fixedDeltaTime;
             Quaternion rumbo = Quaternion.AngleAxis(giro, Vector3.up) * rb.rotation;
@@ -311,12 +316,12 @@ public class PlayerMovement : MonoBehaviour
         if (playerCamera == null)
             return;
 
-        if (jugadorDos)
+        if (ControlTanque)
             cameraYaw = Mathf.LerpAngle(cameraYaw, transform.eulerAngles.y, 1f - Mathf.Exp(-9f * Time.deltaTime));
         Vector3 target = transform.position + Vector3.up * cameraHeight;
         Quaternion rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
         Vector3 offset = rotation * Vector3.back;
-        float distancia = jugadorDos ? DistanciaCamaraJ2(target, offset) : cameraDistance;
+        float distancia = ControlTanque ? DistanciaCamaraJ2(target, offset) : cameraDistance;
         playerCamera.transform.position = target + offset * distancia;
         playerCamera.transform.LookAt(target);
     }
