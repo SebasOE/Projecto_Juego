@@ -19,11 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 989
   m_ShowMode: 4
-<<<<<<< Updated upstream
-  m_Title: Hierarchy
-=======
-  m_Title: Scene
->>>>>>> Stashed changes
+  m_Title: Game
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -125,7 +121,7 @@ MonoBehaviour:
   m_MinSize: {x: 400, y: 100}
   m_MaxSize: {x: 32384, y: 16192}
   vertical: 0
-  controlID: 48598
+  controlID: 2140
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -151,7 +147,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 100}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 48599
+  controlID: 2050
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -307,7 +303,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 525
+    y: 470
     width: 792
     height: 461
   m_SerializedDataModeController:
@@ -326,7 +322,7 @@ MonoBehaviour:
   m_SerializedViewValues:
   - C:\DAM 2\projecte\Unity_projects\Projecto_Juego\Library\PlayModeViewStates\4ce2040ea61f8024e99f1e8fa06fc32e
   m_PlayModeViewName: GameView
-  m_ShowGizmos: 0
+  m_ShowGizmos: 1
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
   m_TargetSize: {x: 1920, y: 1080}
@@ -336,7 +332,7 @@ MonoBehaviour:
   m_EnterPlayModeBehavior: 1
   m_UseMipMap: 0
   m_VSyncEnabled: 0
-  m_Gizmos: 0
+  m_Gizmos: 1
   m_Stats: 0
   m_SelectedSizes: 03000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_ZoomArea:
@@ -410,7 +406,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 792
     height: 420
   m_SerializedDataModeController:
@@ -785,15 +781,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-<<<<<<< Updated upstream
-    m_Target: {x: 1445.9604, y: 640.13873, z: 41.363987}
+    m_Target: {x: -38.293354, y: -50.58251, z: 5.9531684}
     speed: 2
-    m_Value: {x: 1445.9604, y: 640.13873, z: 41.363987}
-=======
-    m_Target: {x: 8.746962, y: -0.53366184, z: -4.5332413}
-    speed: 2
-    m_Value: {x: 8.746962, y: -0.53366184, z: -4.5332413}
->>>>>>> Stashed changes
+    m_Value: {x: -38.293354, y: -50.58251, z: 5.9531684}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -839,23 +829,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-<<<<<<< Updated upstream
-    m_Target: {x: 0.037757456, y: -0.050883356, z: 0.0018318228, w: 0.998092}
+    m_Target: {x: 0.07953109, y: -0.85326713, z: -0.13655369, w: -0.4969609}
     speed: 2
-    m_Value: {x: -0.037757453, y: 0.050883353, z: -0.0018318227, w: -0.99809194}
-=======
-    m_Target: {x: -0.02713685, y: 0.9640834, z: -0.2408477, w: -0.10862543}
-    speed: 2
-    m_Value: {x: -0.027136844, y: 0.96408325, z: -0.24084768, w: -0.1086254}
->>>>>>> Stashed changes
+    m_Value: {x: -0.07953109, y: 0.8532671, z: 0.13655369, w: 0.49696088}
   m_Size:
-    m_Target: 578.1178
+    m_Target: 5.0842137
     speed: 2
-<<<<<<< Updated upstream
-    m_Value: 578.1178
-=======
-    m_Value: 10
->>>>>>> Stashed changes
+    m_Value: 5.0842137
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -2845,112 +2825,7 @@ MonoBehaviour:
   m_CurrentEditor: 0
   m_LayerEditor:
     m_SelectedLayerIndex: 0
-<<<<<<< Updated upstream
 --- !u!114 &16
-=======
---- !u!114 &14
-MonoBehaviour:
-  m_ObjectHideFlags: 52
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 1
-  m_Script: {fileID: 12015, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
-  m_TitleContent:
-    m_Text: Game
-    m_Image: {fileID: -6423792434712278376, guid: 0000000000000000d000000000000000, type: 0}
-    m_Tooltip: 
-    m_TextWithWhitespace: "Game\u200B"
-  m_Pos:
-    serializedVersion: 2
-    x: 0
-    y: 373
-    width: 1190
-    height: 558
-  m_SerializedDataModeController:
-    m_DataMode: 0
-    m_PreferredDataMode: 0
-    m_SupportedDataModes: 
-    isAutomatic: 1
-  m_ViewDataDictionary: {fileID: 0}
-  m_OverlayCanvas:
-    m_LastAppliedPresetName: Default
-    m_SaveData: []
-    m_ContainerData: []
-    m_OverlaysVisible: 1
-  m_SerializedViewNames: []
-  m_SerializedViewValues: []
-  m_PlayModeViewName: GameView
-  m_ShowGizmos: 0
-  m_TargetDisplay: 0
-  m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
-  m_TargetSize: {x: 1920, y: 1080}
-  m_TextureFilterMode: 0
-  m_TextureHideFlags: 61
-  m_RenderIMGUI: 1
-  m_EnterPlayModeBehavior: 0
-  m_UseMipMap: 0
-  m_VSyncEnabled: 0
-  m_Gizmos: 0
-  m_Stats: 0
-  m_SelectedSizes: 03000000000000000000000000000000000000000000000000000000000000000000000000000000
-  m_ZoomArea:
-    m_HRangeLocked: 0
-    m_VRangeLocked: 0
-    hZoomLockedByDefault: 0
-    vZoomLockedByDefault: 0
-    m_HBaseRangeMin: -960
-    m_HBaseRangeMax: 960
-    m_VBaseRangeMin: -540
-    m_VBaseRangeMax: 540
-    m_HAllowExceedBaseRangeMin: 1
-    m_HAllowExceedBaseRangeMax: 1
-    m_VAllowExceedBaseRangeMin: 1
-    m_VAllowExceedBaseRangeMax: 1
-    m_ScaleWithWindow: 0
-    m_HSlider: 0
-    m_VSlider: 0
-    m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 1
-    m_EnableSliderZoomHorizontal: 0
-    m_EnableSliderZoomVertical: 0
-    m_UniformScale: 1
-    m_UpDirection: 1
-    m_DrawArea:
-      serializedVersion: 2
-      x: 0
-      y: 21
-      width: 1190
-      height: 537
-    m_Scale: {x: 0.49722221, y: 0.49722221}
-    m_Translation: {x: 595, y: 268.5}
-    m_MarginLeft: 0
-    m_MarginRight: 0
-    m_MarginTop: 0
-    m_MarginBottom: 0
-    m_LastShownAreaInsideMargins:
-      serializedVersion: 2
-      x: -1196.6481
-      y: -540
-      width: 2393.2961
-      height: 1080
-    m_MinimalGUI: 1
-  m_defaultScale: 0.49722221
-  m_LastWindowPixelSize: {x: 1190, y: 558}
-  m_ClearInEditMode: 1
-  m_NoCameraWarning: 1
-  m_LowResolutionForAspectRatios: 01000000000000000000
-  m_XRRenderMode: 0
-  m_RenderTexture: {fileID: 0}
-  m_showToolbar: 1
---- !u!114 &15
->>>>>>> Stashed changes
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2971,8 +2846,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 793
-    y: 79
+    x: 794
+    y: 24
     width: 231
     height: 907
   m_SerializedDataModeController:
@@ -2989,15 +2864,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-<<<<<<< Updated upstream
-      m_SelectedIDs: 50900100
-      m_LastClickedID: 102480
-      m_ExpandedIDs: faebfcff7e39fdffa847fdff004cfdffba55fdffce5ffdff4cb3fdff54b5fdff66bbfdff5819feff841bfeffa61efeff062bfefff42bfeff2a2dfeff9e32feff8a80feffc481fefff282feffd683feff84d1feff94d4ffff6cd5ffff32d7ffff12d9fffff4eeffffa6f4ffff54c0000092c0000006c1000010c100003ec800006ccc00002ace00008ace000022cf0000becf0000c6cf00004ad0000030d10000f4d10000741a0100981b0100001c0100121c0100021d0100fc240100702501008a2801002c2a01001c2b0100de2e01001e2f01002a2f0100542f010052300100c44f0100c050010066510100c452010088630100c66301003a64010044640100d466010048670100d66d0100786f01005a7401003c75010028780100509001007a900100
-=======
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: fcf2ffffc2f8ffff
->>>>>>> Stashed changes
+      m_ExpandedIDs: ae0dffffb2f5ffff20f6ffff22f6ffffbafaffffb6d10000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -3043,8 +2912,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1026
-    y: 79
+    x: 1027
+    y: 24
     width: 313
     height: 907
   m_SerializedDataModeController:
@@ -3069,7 +2938,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scenes
+    - Assets/Audio
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -3088,11 +2957,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: b0230000
     m_LastClickedID: 9136
-<<<<<<< Updated upstream
-    m_ExpandedIDs: ffffffff0000000038bf00003cbf000042bf0000e4c10000
-=======
-    m_ExpandedIDs: 0000000062b6000064b6000066b6000068b600006ab600006cb600006eb6000070b6000072b60000
->>>>>>> Stashed changes
+    m_ExpandedIDs: 00000000d6b80000d8b80000dab80000dcb80000deb80000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -3121,11 +2986,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-<<<<<<< Updated upstream
-    m_ExpandedIDs: ffffffff0000000038bf00003cbf000042bf0000e4c10000
-=======
-    m_ExpandedIDs: 0000000062b6000064b6000066b6000068b600006ab600006cb600006eb6000070b6000072b60000
->>>>>>> Stashed changes
+    m_ExpandedIDs: 00000000d6b80000d8b80000dab80000dcb80000deb80000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -3204,8 +3065,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1341
-    y: 79
+    x: 1342
+    y: 24
     width: 578
     height: 907
   m_SerializedDataModeController:
@@ -3226,7 +3087,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 0
+  m_LastVerticalScrollValue: 311
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:
