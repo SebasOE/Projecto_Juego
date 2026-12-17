@@ -7,22 +7,18 @@ public class PausaUI : MonoBehaviour
     public GameObject panelPausa;
 
     private ShopUI tienda;
-    private bool pausado = false;
+    private bool pausado;
 
     void Start()
     {
         tienda = FindFirstObjectByType<ShopUI>();
-
         if (panelPausa != null)
             panelPausa.SetActive(false);
     }
 
     void Update()
     {
-        if (Keyboard.current == null)
-            return;
-
-        if (!Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
 
         if (pausado)
@@ -30,49 +26,40 @@ public class PausaUI : MonoBehaviour
             Continuar();
             return;
         }
-
         if (Time.timeScale == 0f)
             return;
-
         if (tienda != null && tienda.TiendaAbierta)
+        {
+            tienda.CerrarTienda();
             return;
-
+        }
         Pausar();
     }
 
     public void Pausar()
     {
         pausado = true;
-
         if (panelPausa != null)
             panelPausa.SetActive(true);
-
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
         Time.timeScale = 0f;
     }
 
     public void Continuar()
     {
         pausado = false;
-
         if (panelPausa != null)
             panelPausa.SetActive(false);
-
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
         Time.timeScale = 1f;
     }
 
     public void Reiniciar()
     {
         Time.timeScale = 1f;
-
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void IrAlMenu()
@@ -84,7 +71,6 @@ public class PausaUI : MonoBehaviour
     public void Salir()
     {
         Application.Quit();
-
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
