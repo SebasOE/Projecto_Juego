@@ -253,8 +253,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Todo en la tienda un 10% mas barato.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -745,8 +745,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &135597544
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,8 +867,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1133,8 +1133,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1803,8 +1803,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &239094364
 GameObject:
   m_ObjectHideFlags: 0
@@ -1891,7 +1891,6 @@ GameObject:
   - component: {fileID: 247154225}
   - component: {fileID: 247154224}
   - component: {fileID: 247154223}
-  - component: {fileID: 247154226}
   m_Layer: 5
   m_Name: precioAlmacenamiento
   m_TagString: Untagged
@@ -1921,8 +1920,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Precio almacenamiento
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2018,23 +2017,6 @@ RectTransform:
   m_AnchoredPosition: {x: -120, y: 65}
   m_SizeDelta: {x: 198, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &247154226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 247154222}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  escalaEncima: 1.08
-  escalaPulsado: 0.95
-  velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
 --- !u!1 &263987203
 GameObject:
   m_ObjectHideFlags: 0
@@ -2302,8 +2284,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0 / 1000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2514,8 +2496,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1Has salvado a la colonia!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3205,8 +3187,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &377404924
 GameObject:
   m_ObjectHideFlags: 0
@@ -3266,8 +3248,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Tu hormiga camina un poco m\xE1s r\xE1pido"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4049,8 +4031,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1VICTORIA!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4590,8 +4572,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Cada miga que entregas vale 2 monedas mas.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4776,8 +4758,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &543055541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5737,8 +5719,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "La reina est\xE1 orgullosa de ti"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6170,8 +6152,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &683086221
 GameObject:
   m_ObjectHideFlags: 0
@@ -6832,8 +6814,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &804599838
 GameObject:
   m_ObjectHideFlags: 0
@@ -7211,8 +7193,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &820947597
 GameObject:
   m_ObjectHideFlags: 0
@@ -7458,8 +7440,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Men\xFA Principal"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7666,8 +7648,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &862574115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7773,7 +7755,6 @@ GameObject:
   - component: {fileID: 885833093}
   - component: {fileID: 885833095}
   - component: {fileID: 885833094}
-  - component: {fileID: 885833096}
   m_Layer: 5
   m_Name: precioMigasSabrosas
   m_TagString: Untagged
@@ -7822,8 +7803,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Precio MigasSabrosas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7900,23 +7881,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885833092}
   m_CullTransparentMesh: 1
---- !u!114 &885833096
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 885833092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  escalaEncima: 1.08
-  escalaPulsado: 0.95
-  velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
 --- !u!1 &925852408
 GameObject:
   m_ObjectHideFlags: 0
@@ -8054,8 +8018,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Almacenamiento
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9043,8 +9007,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Migas Sabrosas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9397,8 +9361,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9666,8 +9630,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10245,8 +10209,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &1300565568
 GameObject:
   m_ObjectHideFlags: 0
@@ -10443,8 +10407,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10629,8 +10593,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!114 &1338854497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10784,8 +10748,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10921,8 +10885,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Tu mochila aguanta 5 migajas m\xE1s."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11058,8 +11022,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PAUSA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11367,8 +11331,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Reiniciar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11606,8 +11570,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Dinero: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11796,8 +11760,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Regateo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12198,8 +12162,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Migas recogidas
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12472,8 +12436,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Continuar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12699,8 +12663,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &1680034274
 GameObject:
   m_ObjectHideFlags: 0
@@ -13000,7 +12964,6 @@ GameObject:
   - component: {fileID: 1784408211}
   - component: {fileID: 1784408212}
   - component: {fileID: 1784408213}
-  - component: {fileID: 1784408214}
   m_Layer: 5
   m_Name: precioCaminar
   m_TagString: Untagged
@@ -13057,8 +13020,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Precio caminar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -13127,23 +13090,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1784408214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1784408210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  escalaEncima: 1.08
-  escalaPulsado: 0.95
-  velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
 --- !u!1 &1792344461
 GameObject:
   m_ObjectHideFlags: 0
@@ -14221,8 +14167,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Salir
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14448,8 +14394,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14615,7 +14561,6 @@ GameObject:
   - component: {fileID: 1935818016}
   - component: {fileID: 1935818018}
   - component: {fileID: 1935818017}
-  - component: {fileID: 1935818019}
   m_Layer: 5
   m_Name: precioRegateo
   m_TagString: Untagged
@@ -14664,8 +14609,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Precio Regateo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14742,23 +14687,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1935818015}
   m_CullTransparentMesh: 1
---- !u!114 &1935818019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1935818015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 042e4152161447179ba4040169a936a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  escalaEncima: 1.08
-  escalaPulsado: 0.95
-  velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
 --- !u!1 &1956576740
 GameObject:
   m_ObjectHideFlags: 0
@@ -14908,8 +14836,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &1971038286
 GameObject:
   m_ObjectHideFlags: 0
@@ -15226,8 +15154,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Velocidad
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15469,8 +15397,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15606,8 +15534,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16062,8 +15990,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: TIENDA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 650a0dd7bebd66948b87f6f69ca41f25, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16260,8 +16188,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
-  m_sharedMaterial: {fileID: 4066738809865224208, guid: f29644b13b527554ba4c35a923b310ac, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16607,8 +16535,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 0}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &2117742622
 GameObject:
   m_ObjectHideFlags: 0
@@ -16758,8 +16686,8 @@ MonoBehaviour:
   escalaEncima: 1.08
   escalaPulsado: 0.95
   velocidad: 12
-  sonidoEncima: {fileID: 8300000, guid: 42fcd78b225d76f4f91a330b38406eee, type: 3}
-  sonidoClic: {fileID: 0}
+  sonidoEncima: {fileID: 8300000, guid: 010de66a94638084a8a69e2ce33028e2, type: 3}
+  sonidoClic: {fileID: 8300000, guid: 20fc241c5c4b17243a13fdcb56e3fa6e, type: 3}
 --- !u!1 &2140320471
 GameObject:
   m_ObjectHideFlags: 0
